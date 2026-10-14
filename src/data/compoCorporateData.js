@@ -232,20 +232,19 @@ export const mainBusinessServices = [
     desc: 'Immediate access to hard-to-find, obsolete, and allocated active/passive electronic components across 5,000+ verified global suppliers.'
   },
   {
-    id: 'ppv',
-    title: 'PPV SAVINGS',
-    tagline: 'Price-to-Purchase-Variance Cost-Down',
-    accentColor: 'blue',
-    icon: 'TrendingDown',
-    image: '/services/ppv-savings.jpg',
+    id: 'excess',
+    title: 'EXCESS Inventory Recovery',
+    tagline: 'Slow Moving & Overstock Liquidation',
+    accentColor: 'emerald',
+    icon: 'PackageCheck',
+    image: '/services/vmi-excess.jpg',
     bulletPoints: [
-      'Massive global customer pool',
-      'Consolidated bulk manufacturing demand',
-      'Centralized purchasing power',
-      '10-35% Significant price advantage',
-      'Flexible stocking & buffer inventory'
+      'Slow moving inventory & electronic overstock liquidation',
+      'Lot liquidation, consignment & fast capital recovery',
+      'Global resource and demand matching',
+      'High-yield Excess inventory recovery'
     ],
-    desc: 'Reduce annual BOM procurement costs by 10% to 35% through consolidated demand aggregation and direct manufacturer volume pricing.'
+    desc: 'Slow moving inventory, Electronic overstock and excess electronic inventory. Transform surplus lots into immediate working capital liquidity.'
   },
   {
     id: 'bom',
@@ -294,19 +293,192 @@ export const mainBusinessServices = [
     desc: 'Lock in pricing and schedule phased shipments over 12 months with dedicated safety stock maintained in temperature-controlled ESD warehouses.'
   },
   {
-    id: 'vmi',
-    title: 'Vendor-Managed Inventory',
-    tagline: 'VMI & Excess Liquidation',
-    accentColor: 'cyan',
-    icon: 'PackageCheck',
-    image: '/services/vmi-excess.jpg',
+    id: 'ppv',
+    title: 'PPV SAVINGS',
+    tagline: 'Price-to-Purchase-Variance Cost-Down',
+    accentColor: 'blue',
+    icon: 'TrendingDown',
+    image: '/services/ppv-savings.jpg',
     bulletPoints: [
-      'Global resource and demand matching',
-      'Real-time component market trend research',
-      'Efficient inventory transfer & kitting',
-      'High-yield Excess inventory recovery'
+      'Massive global customer pool',
+      'Consolidated bulk manufacturing demand',
+      'Centralized purchasing power',
+      '10-35% Significant price advantage',
+      'Flexible stocking & buffer inventory'
     ],
-    desc: 'Optimize warehouse capital with VMI programs and recover maximum cash yield from surplus, excess, or slow-moving component lots.'
+    desc: 'Reduce annual BOM procurement costs by 10% to 35% through consolidated demand aggregation and direct manufacturer volume pricing.'
+  }
+];
+
+export const globalOfficesData = [
+  {
+    id: 'hk',
+    city: 'Hong Kong',
+    region: 'Greater China',
+    role: 'Global Corporate Headquarters',
+    tag: 'GLOBAL HQ',
+    address: 'Unit B&C, 15/F, Blk A, Marvel Ind. Bldg., 25-31 Kwai Fung Crescent, N.T., Hong Kong',
+    tel: '+852 2148 7008',
+    email: 'info@compo.com.hk',
+    hours: '24/7 Global Desk',
+    highlight: 'Central Executive Management, Global Logistics & Master QA Lab',
+    badge: 'Headquarters'
+  },
+  {
+    id: 'shenzhen',
+    city: 'Shen Zhen',
+    region: 'Greater China',
+    role: 'China Operations Hub',
+    tag: 'CENTRAL HUB',
+    address: 'Room 1301, Building 3, Xunmei Technology Plaza, Science & Technology Park, Nanshan District, Shenzhen',
+    tel: '+86 755 3305 1988',
+    email: 'shenzhen@compo.com.hk',
+    hours: 'Mon - Fri: 8:30 - 18:30 (CST)',
+    highlight: 'Central China Sourcing Desk, Greater Bay Area SMT Buffer Warehouse',
+    badge: 'Operations Hub'
+  },
+  {
+    id: 'suzhou',
+    city: 'Suzhou',
+    region: 'Greater China',
+    role: 'East China Regional Office',
+    tag: 'EAST CHINA',
+    address: 'RM 1511, Century Finance Building, Suzhou Avenue, SIP, Suzhou',
+    tel: '+86 512 8816 8187',
+    email: 'suzhou@compo.com.hk',
+    hours: 'Mon - Fri: 9:00 - 18:00 (CST)',
+    highlight: 'EMS & Automotive OEM Manufacturing Support Hub',
+    badge: 'Branch Office'
+  },
+  {
+    id: 'nanjing',
+    city: 'Nanjing',
+    region: 'Greater China',
+    role: 'Tech & R&D Support Desk',
+    tag: 'TECH DESK',
+    address: 'High-Tech Industrial Development Zone, Nanjing',
+    tel: '+86 512 8816 8187',
+    email: 'nanjing@compo.com.hk',
+    hours: 'Mon - Fri: 9:00 - 18:00 (CST)',
+    highlight: 'Semiconductor Sourcing & Factory Engineering Support',
+    badge: 'Regional Desk'
+  },
+  {
+    id: 'guangzhou',
+    city: 'Guangzhou',
+    region: 'Greater China',
+    role: 'South China Regional Office',
+    tag: 'SOUTH CHINA',
+    address: 'RM 2403, C4 Building, Wanda Plaza, No.91 Kefeng Road, Huangpu District, Guangzhou',
+    tel: '+86 20 8362 9989',
+    email: 'guangzhou@compo.com.hk',
+    hours: 'Mon - Fri: 9:00 - 18:00 (CST)',
+    highlight: 'Smart Grid, Industrial Control & Power Electronics Supply',
+    badge: 'Branch Office'
+  },
+  {
+    id: 'shanghai',
+    city: 'Shanghai',
+    region: 'Greater China',
+    role: 'International Trading & Distribution',
+    tag: 'COMMERCIAL',
+    address: 'Room 501A, Building T1, Enterprise Center, No. 128 Tianmu West Road, Jing\'an District, Shanghai',
+    tel: '+86 597 2661 659',
+    email: 'shanghai@compo.com.hk',
+    hours: 'Mon - Fri: 9:00 - 18:00 (CST)',
+    highlight: 'Pan-Semiconductor Commercial Trading & International Distribution',
+    badge: 'Trading Hub'
+  },
+  {
+    id: 'longyan',
+    city: 'Longyan',
+    region: 'Greater China',
+    role: 'Logistics & Warehousing Station',
+    tag: 'LOGISTICS',
+    address: 'Advanced Manufacturing Development Zone, Longyan',
+    tel: '+86 597 2661 659',
+    email: 'longyan@compo.com.hk',
+    hours: 'Mon - Sat: 8:00 - 20:00 (CST)',
+    highlight: 'Regional Component Warehousing & Fast Replenishment Buffer',
+    badge: 'Logistics Station'
+  },
+  {
+    id: 'huizhou',
+    city: 'Huizhou',
+    region: 'Greater China',
+    role: 'Consumer & SMT Supply Desk',
+    tag: 'SMT SUPPLY',
+    address: 'Zhongkai High-tech Industrial Development Zone, Huizhou',
+    tel: '+86 755 3305 1988',
+    email: 'huizhou@compo.com.hk',
+    hours: 'Mon - Fri: 9:00 - 18:00 (CST)',
+    highlight: 'High-Density Consumer Electronics & Automotive SMT Support',
+    badge: 'Service Station'
+  },
+  {
+    id: 'singapore',
+    city: 'Singapore',
+    region: 'Asia-Pacific',
+    role: 'ASEAN Regional Logistics Hub',
+    tag: 'ASEAN HUB',
+    address: '8 Burn Road, #10-01, Trivex, Singapore 369977',
+    tel: '+852 2148 7008',
+    email: 'singapore@compo.com.hk',
+    hours: 'Mon - Fri: 9:00 - 18:00 (SGT)',
+    highlight: 'Southeast Asian Expedited Air-Freight & Buffer Stock Facility',
+    badge: 'APAC Hub'
+  },
+  {
+    id: 'vietnam',
+    city: 'Vietnam',
+    region: 'Asia-Pacific',
+    role: 'Northern Vietnam Assembly Hub',
+    tag: 'VIETNAM HUB',
+    address: '18D, 18/F, Xinjixiang Building, Li Taizu Road, Bacning, Vietnam',
+    tel: '+86 597 2661 659',
+    email: 'vietnam@compo.com.hk',
+    hours: 'Mon - Fri: 8:30 - 17:30 (ICT)',
+    highlight: 'Direct SMT Assembly Support & High-Tech Manufacturing Distribution',
+    badge: 'Regional Hub'
+  },
+  {
+    id: 'usa',
+    city: 'USA',
+    region: 'Americas',
+    role: 'North America Regional Office',
+    tag: 'AMERICAS HQ',
+    address: '539 W. Commerce St., Suite 6980, Dallas, Texas 75208, USA',
+    tel: '+1 216 971 5953',
+    email: 'usa@compo.com.hk',
+    hours: '24/7 North America Desk (CST/EST)',
+    highlight: 'Tier-1 OEM/EMS Sourcing, Defense & Industrial BOM Programs',
+    badge: 'Americas Hub'
+  },
+  {
+    id: 'uk',
+    city: 'UK',
+    region: 'Europe',
+    role: 'United Kingdom Regional Desk',
+    tag: 'UK DESK',
+    address: 'London & Cambridge Technology Corridor, United Kingdom',
+    tel: '+852 2148 7008',
+    email: 'uk@compo.com.hk',
+    hours: 'Mon - Fri: 8:30 - 17:30 (GMT)',
+    highlight: 'Automotive, Aerospace & High-Rel Medical Component Desk',
+    badge: 'UK Hub'
+  },
+  {
+    id: 'eu',
+    city: 'EU',
+    region: 'Europe',
+    role: 'European Union Distribution Hub',
+    tag: 'EU HUB',
+    address: 'Frankfurt / Amsterdam European Logistics Gateway, European Union',
+    tel: '+852 2148 7008',
+    email: 'eu@compo.com.hk',
+    hours: 'Mon - Fri: 9:00 - 18:00 (CET)',
+    highlight: 'Central EU Buffer Stock, Customs Clearance & MSL Standard Dispatch',
+    badge: 'EU Hub'
   }
 ];
 

@@ -39,8 +39,8 @@ export default function MainBusinessPillars({ onOpenQuote }) {
             Comprehensive Supply Chain &amp; <span className="compo-mb-title-gradient">Procurement Solutions</span>
           </h2>
           <p className="compo-mb-desc">
-            From emergency shortage allocations and PPV cost reductions to turnkey BOM kitting and Vendor-Managed Inventory, 
-            COMPO delivers end-to-end semiconductor lifecycle support for global OEMs and EMS innovators.
+            From emergency shortage allocations and EXCESS inventory recovery to turnkey BOM kitting, factory franchised lines, 
+            scheduling services, and PPV cost reductions, COMPO delivers end-to-end semiconductor lifecycle support for global OEMs and EMS innovators.
           </p>
         </div>
 

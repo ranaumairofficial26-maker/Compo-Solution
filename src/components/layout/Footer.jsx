@@ -157,7 +157,7 @@ export default function Footer({ onOpenQuote, onOpenSearch, onNavigate }) {
                   </div>
                   <div className="compo-contact-text">
                     <strong className="compo-contact-title">Hong Kong Headquarters</strong>
-                    <span className="compo-contact-desc">Unit 1205-08, 12/F, Cyberport 3, Core E, HK</span>
+                    <span className="compo-contact-desc">Unit B&amp;C, 15/F, Blk A, Marvel Ind. Bldg., 25-31 Kwai Fung Crescent, N.T., Hong Kong</span>
                   </div>
                 </li>
 
@@ -166,8 +166,8 @@ export default function Footer({ onOpenQuote, onOpenSearch, onNavigate }) {
                     <Phone size={17} />
                   </div>
                   <div className="compo-contact-text">
-                    <span className="compo-contact-phone">+852 3955 8820</span>
-                    <span className="compo-contact-desc">+86 755 8279 0912 (China Hub)</span>
+                    <span className="compo-contact-phone">+852 2148 7008</span>
+                    <span className="compo-contact-desc">+86 755 3305 1988 (Shenzhen Hub)</span>
                   </div>
                 </li>
 
@@ -176,10 +176,22 @@ export default function Footer({ onOpenQuote, onOpenSearch, onNavigate }) {
                     <Mail size={17} />
                   </div>
                   <div className="compo-contact-text">
-                    <a href="mailto:sales@compo-electronics.com" className="compo-contact-email">
-                      sales@compo-electronics.com
+                    <a href="mailto:info@compo.com.hk" className="compo-contact-email">
+                      info@compo.com.hk
                     </a>
-                    <span className="compo-contact-desc">Direct RFQ &amp; Sourcing Desk</span>
+                    <span className="compo-contact-desc">Global Sourcing &amp; Inquiries</span>
+                  </div>
+                </li>
+
+                <li className="compo-contact-item">
+                  <div className="compo-contact-icon-box compo-contact-icon-map">
+                    <Globe2 size={17} />
+                  </div>
+                  <div className="compo-contact-text">
+                    <a href="#global-offices" className="compo-contact-email" style={{ fontSize: '0.82rem', color: '#00f0ff' }}>
+                      Explore All 12 Global Hubs →
+                    </a>
+                    <span className="compo-contact-desc">HK, Shenzhen, Suzhou, SG, Vietnam, USA, UK, EU</span>
                   </div>
                 </li>
               </ul>

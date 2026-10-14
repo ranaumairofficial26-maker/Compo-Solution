@@ -48,7 +48,7 @@ export default function BusinessModelsSection({ onOpenQuote }) {
               className={`compo-bm-toggle-btn ${activeModel === 'excess' ? 'active' : ''}`}
               onClick={() => setActiveModel('excess')}
             >
-              EXCESS Inventory Management
+              EXCESS Inventory Recovery
             </button>
             <button 
               className={`compo-bm-toggle-btn ${activeModel === 'ppv' ? 'active' : ''}`}

@@ -75,8 +75,8 @@ export default function Navbar({ onOpenQuote, onOpenSearch, currentPage = 'home'
       name: 'Business Models',
       hasDropdown: true,
       items: [
-        { label: '6 Main Business Pillars', desc: 'Shortage, PPV, BOM, Franchised, Scheduling, VMI', icon: Zap, href: '#main-business' },
-        { label: 'EXCESS Inventory Recovery', desc: 'Lot liquidation, consignment, fast capital recovery', icon: PackageCheck, href: '#business-models' },
+        { label: '6 Main Business Pillars', desc: 'Shortage, Excess, BOM, Franchised, Scheduling Services, PPV', icon: Zap, href: '#main-business' },
+        { label: 'EXCESS Inventory Recovery', desc: 'Slow moving inventory, Electronic overstock and excess electronic inventory', icon: PackageCheck, href: '#business-models' },
         { label: 'PPV Cost-Down Sourcing', desc: '10–35% BOM price reduction & hedge purchasing', icon: TrendingDown, href: '#business-models' },
       ]
     },
@@ -86,7 +86,7 @@ export default function Navbar({ onOpenQuote, onOpenSearch, currentPage = 'home'
       items: [
         { label: 'Company Overview & Milestones', desc: '23Y+ heritage (2003-2026), $400M+ sales', icon: ShieldCheck, href: '#company-overview' },
         { label: 'Meet Our Expert Team', desc: 'Executive leadership & sourcing desks', icon: Users, action: 'team' },
-        { label: 'Global Offices & Hubs', desc: 'Hong Kong, Shenzhen, Singapore & Europe', icon: Wifi, href: '#about' },
+        { label: 'Global Offices & Hubs', desc: 'Hong Kong, Shen Zhen, Suzhou, Nanjing, Guangzhou, Shanghai, Longyan, Huizhou, Singapore, Vietnam, USA, UK, EU', icon: Wifi, href: '#global-offices' },
       ]
     },
     {

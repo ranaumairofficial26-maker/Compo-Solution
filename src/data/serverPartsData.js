@@ -93,8 +93,8 @@ export const businessModels = [
   {
     id: 'excess',
     tag: 'SURPLUS ASSET RECOVERY',
-    title: 'EXCESS Inventory Management',
-    subtitle: 'Transform surplus lots & idle electronic stock into immediate capital liquidity.',
+    title: 'EXCESS Inventory Recovery',
+    subtitle: 'Slow moving inventory, Electronic overstock and excess electronic inventory.',
     image: '/business-models/excess-inventory.jpg',
     badge: 'ESD Warehouse Logistics',
     icon: 'PackageCheck',

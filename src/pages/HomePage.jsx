@@ -26,6 +26,7 @@ import BusinessModelsSection from '../components/home/BusinessModelsSection';
 import MainBusinessPillars from '../components/home/MainBusinessPillars';
 import QualityControlSystem from '../components/home/QualityControlSystem';
 import CompanyMilestonesTimeline from '../components/home/CompanyMilestonesTimeline';
+import GlobalOfficesSection from '../components/home/GlobalOfficesSection';
 
 export default function HomePage({ onOpenQuote, onOpenSearch, onSearchSubmit }) {
   // Activate silky 60fps on-scroll reveal animations
@@ -530,6 +531,13 @@ export default function HomePage({ onOpenQuote, onOpenSearch, onSearchSubmit }) 
           COMPANY OVERVIEW & HISTORICAL MILESTONES (SLIDES 02, 04)
          ========================================================================= */}
       <CompanyMilestonesTimeline 
+        onOpenQuote={onOpenQuote} 
+      />
+
+      {/* =========================================================================
+          GLOBAL OFFICES & STRATEGIC HUBS (12 CITIES & REGIONS)
+         ========================================================================= */}
+      <GlobalOfficesSection 
         onOpenQuote={onOpenQuote} 
       />
 
