@@ -8,24 +8,27 @@ import {
   Layers,
   ShieldCheck,
   Activity,
-  PhoneCall,
   FileText,
   Radio,
   Cable,
-  Factory,
-  Car,
   Wifi,
   Sparkles,
   Users,
-  Server,
   TrendingDown,
   PackageCheck,
   Zap,
   Microscope,
+  Briefcase,
   Award
 } from 'lucide-react';
 
 import Logo from '../common/Logo';
+
+const companyLinkedIn = 'https://hk.linkedin.com/company/compo-electronics-asia-limited';
+
+function LinkedInIcon({ size = 18 }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8 19H5V9h3ZM6.5 7.7a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4ZM19 19h-3v-5.4c0-1.3-.5-2-1.5-2s-1.5.7-1.5 2V19h-3V9h2.9v1.3a3.5 3.5 0 0 1 2.8-1.5c2.2 0 3.3 1.4 3.3 4Z" /></svg>;
+}
 
 export default function Navbar({ onOpenQuote, onOpenSearch, currentPage = 'home', onNavigate }) {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -45,7 +48,23 @@ export default function Navbar({ onOpenQuote, onOpenSearch, currentPage = 'home'
       if (e) e.preventDefault();
       onNavigate(page);
       setMobileMenuOpen(false);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handleDropdownClick = (item, event) => {
+    setActiveDropdown(null);
+    setMobileMenuOpen(false);
+    if (item.action) {
+      handleNavClick(item.action, event);
+    } else if (item.href?.startsWith('#')) {
+      event.preventDefault();
+      const scrollToSection = () => document.querySelector(item.href)?.scrollIntoView({ behavior: 'smooth' });
+      if (currentPage !== 'home') {
+        handleNavClick('home', event);
+        setTimeout(scrollToSection, 150);
+      } else {
+        scrollToSection();
+      }
     }
   };
 
@@ -64,7 +83,6 @@ export default function Navbar({ onOpenQuote, onOpenSearch, currentPage = 'home'
       name: 'Products',
       hasDropdown: true,
       items: [
-        { label: 'Server Parts & Compute', desc: 'CPU, MEMORY, SSD, HDD, GPU, NIC Cards', icon: Server, href: '#server-parts' },
         { label: 'Semiconductors & ICs', desc: 'MCUs, DSPs, Memory, Power ICs', icon: Cpu },
         { label: 'Passive Components', desc: 'High-Q MLCCs, Resistors, Inductors', icon: Layers },
         { label: 'Connectors & Interconnect', desc: 'Automotive, Headers, Terminal blocks', icon: Cable },
@@ -81,11 +99,24 @@ export default function Navbar({ onOpenQuote, onOpenSearch, currentPage = 'home'
       ]
     },
     {
+      name: 'Franchise',
+      id: 'franchise',
+      active: currentPage === 'franchise'
+    },
+    {
+      name: 'Sell Excess',
+      id: 'sell-excess',
+      active: currentPage === 'sell-excess'
+    },
+    {
       name: 'About Us',
       hasDropdown: true,
       items: [
         { label: 'Company Overview & Milestones', desc: '23Y+ heritage (2003-2026), $400M+ sales', icon: ShieldCheck, href: '#company-overview' },
         { label: 'Meet Our Expert Team', desc: 'Executive leadership & sourcing desks', icon: Users, action: 'team' },
+        { label: 'Certifications & Memberships', desc: 'Technology line card', icon: Award, action: 'certifications' },
+        { label: 'Careers & Opportunities', desc: 'Explore Compo on LinkedIn', icon: Briefcase, href: companyLinkedIn },
+        { label: 'Follow us on LinkedIn', icon: LinkedInIcon, href: companyLinkedIn },
         { label: 'Global Offices & Hubs', desc: 'Hong Kong, Shen Zhen, Suzhou, Nanjing, Guangzhou, Shanghai, Longyan, Huizhou, Singapore, Vietnam, USA, UK, EU', icon: Wifi, href: '#global-offices' },
       ]
     },
@@ -132,11 +163,22 @@ export default function Navbar({ onOpenQuote, onOpenSearch, currentPage = 'home'
                 className={`compo-nav-item ${item.hasDropdown ? 'has-dropdown' : ''}`}
                 onMouseEnter={() => item.hasDropdown && setActiveDropdown(item.name)}
                 onMouseLeave={() => setActiveDropdown(null)}
+                onFocus={() => item.hasDropdown && setActiveDropdown(item.name)}
+                onBlur={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) setActiveDropdown(null);
+                }}
               >
                 <a
-                  href={item.id ? `#${item.id}` : '#'}
+                  href={item.href || (item.id ? `#${item.id}` : '#')}
                   className={`compo-nav-link ${item.active ? 'active' : ''}`}
-                  onClick={(e) => item.id ? handleNavClick(item.id, e) : null}
+                  aria-expanded={item.hasDropdown ? activeDropdown === item.name : undefined}
+                  onClick={(event) => {
+                    if (item.id) handleNavClick(item.id, event);
+                    if (item.hasDropdown) {
+                      event.preventDefault();
+                      setActiveDropdown(item.name);
+                    }
+                  }}
                 >
                   <span>{item.name}</span>
                   {item.hasDropdown && (
@@ -155,27 +197,7 @@ export default function Navbar({ onOpenQuote, onOpenSearch, currentPage = 'home'
                             key={sIdx}
                             href={sub.href || "#"}
                             className="compo-dropdown-item"
-                            onClick={(e) => {
-                              if (sub.action) {
-                                handleNavClick(sub.action, e);
-                                setActiveDropdown(null);
-                              } else if (sub.href) {
-                                setActiveDropdown(null);
-                                if (currentPage !== 'home') {
-                                  handleNavClick('home', e);
-                                  setTimeout(() => {
-                                    const el = document.querySelector(sub.href);
-                                    if (el) el.scrollIntoView({ behavior: 'smooth' });
-                                  }, 150);
-                                } else {
-                                  const el = document.querySelector(sub.href);
-                                  if (el) {
-                                    e.preventDefault();
-                                    el.scrollIntoView({ behavior: 'smooth' });
-                                  }
-                                }
-                              }
-                            }}
+                            onClick={(e) => handleDropdownClick(sub, e)}
                           >
                             <div className="compo-dropdown-icon">
                               <IconComponent size={18} />
@@ -197,6 +219,17 @@ export default function Navbar({ onOpenQuote, onOpenSearch, currentPage = 'home'
 
         {/* HEADER ACTIONS */}
         <div className="compo-nav-actions">
+          <a
+            className="compo-search-trigger compo-linkedin-link"
+            href={companyLinkedIn}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Follow Compo Electronics on LinkedIn"
+            title="Follow us on LinkedIn"
+          >
+            <LinkedInIcon />
+          </a>
+
           {/* Search Trigger Button */}
           <button
             className="compo-search-trigger"
@@ -233,8 +266,18 @@ export default function Navbar({ onOpenQuote, onOpenSearch, currentPage = 'home'
           <div className="compo-mobile-nav">
             {navLinks.map((item, idx) => (
               <div key={idx} className="compo-mobile-nav-group">
-                <a
-                  href={item.id ? `#${item.id}` : '#'}
+                {item.hasDropdown ? (
+                  <details>
+                    <summary className="compo-mobile-nav-link">{item.name} <ChevronDown size={15} /></summary>
+                    {item.items.filter(sub => sub.href || sub.action).map(sub => (
+                      <a key={sub.label} href={sub.href || `#${sub.action}`} className="compo-mobile-nav-link compo-mobile-sub-link" onClick={(e) => handleDropdownClick(sub, e)}>
+                        {sub.label}
+                        {sub.icon === LinkedInIcon && <LinkedInIcon size={16} />}
+                      </a>
+                    ))}
+                  </details>
+                ) : <a
+                  href={item.href || `#${item.id}`}
                   className={`compo-mobile-nav-link ${item.active ? 'active' : ''}`}
                   onClick={(e) => {
                     if (item.id) {
@@ -246,7 +289,7 @@ export default function Navbar({ onOpenQuote, onOpenSearch, currentPage = 'home'
                 >
                   <span>{item.name}</span>
                   {item.active && <span className="text-cyan-400 font-bold">&bull;</span>}
-                </a>
+                </a>}
               </div>
             ))}
             <div className="compo-mobile-actions">

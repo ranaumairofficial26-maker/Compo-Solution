@@ -1,0 +1,152 @@
+.compo-sell-excess {
+  padding: calc(var(--header-height) + clamp(28px, 4vw, 52px)) 0 clamp(40px, 6vw, 80px);
+  color: var(--white);
+  background: radial-gradient(ellipse at 50% 0%, #102747, var(--navy-hero) 65%);
+}
+
+.compo-sell-excess > .compo-container {
+  zoom: 0.77;
+  max-width: 1120px;
+  padding-inline: clamp(16px, 4vw, 36px);
+}
+
+.compo-sell-excess h1 {
+  margin-bottom: clamp(24px, 4vw, 40px);
+  font-size: clamp(30px, 4.5vw, 52px);
+  text-align: center;
+  color: var(--white);
+}
+
+.compo-excess-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 48px);
+  align-items: start;
+}
+
+.compo-excess-steps {
+  list-style: none;
+  display: grid;
+  gap: 16px;
+  padding: 0;
+  margin: 0;
+}
+
+.compo-excess-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  background: var(--navy-card);
+  border: 1px solid var(--navy-border);
+  border-radius: var(--radius-lg);
+}
+
+.compo-excess-steps svg {
+  flex-shrink: 0;
+  color: var(--cyan-bright);
+}
+
+.compo-sell-excess h2 {
+  margin-bottom: 6px;
+  font-size: 18px;
+  color: var(--white);
+}
+
+.compo-sell-excess p {
+  color: var(--gray-300);
+  line-height: 1.55;
+}
+
+.compo-excess-panel {
+  display: grid;
+  gap: 16px;
+}
+
+.compo-excess-drop {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: clamp(24px, 5vw, 44px);
+  text-align: center;
+  background: var(--navy-card);
+  border: 2px dashed var(--cyan-bright);
+  border-radius: var(--radius-xl);
+  color: var(--white);
+}
+
+.compo-excess-drop h2 {
+  margin: 0;
+  color: var(--white);
+  font-size: clamp(19px, 2vw, 24px);
+}
+
+.compo-excess-drop > svg,
+.compo-excess-template {
+  color: var(--cyan-bright);
+}
+
+.compo-excess-drop p {
+  color: var(--gray-300);
+  overflow-wrap: anywhere;
+}
+
+.compo-excess-picker {
+  position: relative;
+  display: inline-flex;
+  padding: 9px 16px;
+  border-radius: var(--radius-md);
+  background: var(--primary-blue-hover);
+  cursor: pointer;
+}
+
+.compo-excess-picker input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.compo-excess-picker:focus-within {
+  outline: 2px solid var(--cyan-bright);
+  outline-offset: 4px;
+}
+
+.compo-excess-template {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.compo-excess-drop .compo-excess-error {
+  color: #fda4af;
+}
+
+.compo-excess-panel > button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.compo-excess-email {
+  padding: 16px;
+  background: var(--navy-card);
+  border: 1px solid var(--navy-border);
+  border-radius: var(--radius-md);
+  overflow-wrap: anywhere;
+}
+
+.compo-excess-email a {
+  color: var(--cyan-bright);
+  text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+  .compo-excess-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .compo-excess-steps li {
+    padding: 16px;
+  }
+}

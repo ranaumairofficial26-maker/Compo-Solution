@@ -12,7 +12,7 @@ import {
   Layers,
   BarChart3
 } from 'lucide-react';
-import { businessModels } from '../../data/serverPartsData';
+import { businessModels } from '../../data/businessModelsData';
 import AnimatedNumber from '../common/AnimatedNumber';
 
 export default function BusinessModelsSection({ onOpenQuote }) {

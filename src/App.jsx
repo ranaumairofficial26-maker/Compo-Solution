@@ -9,12 +9,15 @@ import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import HomePage from './pages/HomePage';
 import TeamPage from './pages/TeamPage';
+import SellExcessPage from './pages/SellExcessPage';
+import FranchisePage from './pages/FranchisePage';
+import CertificationsPage from './pages/CertificationsPage';
 import RequestQuoteModal from './components/common/RequestQuoteModal';
 import SearchOverlay from './components/common/SearchOverlay';
 import useScrollReveal from './hooks/useScrollReveal';
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState('home'); // 'home' | 'team'
+  const [currentPage, setCurrentPage] = useState('home');
   
   // Force page to always start from the top on refresh / initial mount
   useEffect(() => {
@@ -41,7 +44,7 @@ export default function App() {
     setIsSearchOpen(true);
   };
 
-  const handleSelectPartForQuote = (part) => {
+  const handleSelectPartForQuote = () => {
     setIsQuoteOpen(true);
   };
 
@@ -66,6 +69,12 @@ export default function App() {
           onOpenQuote={() => setIsQuoteOpen(true)}
           onOpenSearch={() => handleOpenSearchWithQuery('')}
         />
+      ) : currentPage === 'sell-excess' ? (
+        <SellExcessPage />
+      ) : currentPage === 'franchise' ? (
+        <FranchisePage />
+      ) : currentPage === 'certifications' ? (
+        <CertificationsPage />
       ) : (
         <HomePage 
           onOpenQuote={() => setIsQuoteOpen(true)}

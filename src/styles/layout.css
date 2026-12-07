@@ -26,9 +26,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: clamp(12px, 1.4vw, 24px);
   height: var(--header-height);
-  max-width: var(--container-max-width);
-  margin: 0 auto;
+  width: 100%;
   padding: 0 24px;
 }
 
@@ -37,7 +37,7 @@
   display: flex;
   align-items: center;
   text-decoration: none;
-  margin-right: 24px;
+  flex-shrink: 0;
   background: transparent !important;
   padding: 0 !important;
   border-radius: 0 !important;
@@ -88,6 +88,10 @@
   max-width: 185px;
 }
 
+.compo-mobile-sub-link {
+  padding-inline-start: 24px;
+}
+
 /* Desktop Nav Menu */
 .compo-nav-desktop {
   display: flex;
@@ -97,7 +101,7 @@
 .compo-nav-list {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: clamp(6px, 1vw, 18px);
   list-style: none;
 }
 
@@ -148,6 +152,11 @@
   padding: 10px;
   z-index: 100;
   animation: compoDropdownFade 0.2s ease forwards;
+}
+
+.compo-nav-item:nth-last-child(-n + 2) .compo-dropdown-menu {
+  right: 0;
+  left: auto;
 }
 
 @keyframes compoDropdownFade {
@@ -208,7 +217,25 @@
 .compo-nav-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  flex-shrink: 0;
+  gap: clamp(8px, 1vw, 12px);
+}
+
+.compo-nav-actions > .compo-btn-primary {
+  min-width: 0;
+  min-height: 30px;
+  padding: 5px 9px;
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+.compo-nav-actions .compo-linkedin-link {
+  color: var(--cyan-bright);
+}
+
+.compo-linkedin-link:focus-visible {
+  outline: 2px solid var(--cyan-bright);
+  outline-offset: 2px;
 }
 
 .compo-search-trigger {
@@ -1285,13 +1312,16 @@
   }
 }
 
-@media (max-width: 920px) {
+@media (max-width: 1240px) {
   .compo-nav-desktop {
     display: none;
   }
   .compo-mobile-toggle {
     display: flex;
   }
+}
+
+@media (max-width: 920px) {
   .compo-footer-cta-inner {
     flex-direction: column;
     align-items: flex-start;

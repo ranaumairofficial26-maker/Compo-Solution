@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Search, 
   ArrowRight, 
@@ -21,7 +21,6 @@ import ValueProps from '../components/common/ValueProps';
 import BrandLogos from '../components/common/BrandLogos';
 import AnimatedNumber from '../components/common/AnimatedNumber';
 import useScrollReveal from '../hooks/useScrollReveal';
-import ServerPartsSection from '../components/home/ServerPartsSection';
 import BusinessModelsSection from '../components/home/BusinessModelsSection';
 import MainBusinessPillars from '../components/home/MainBusinessPillars';
 import QualityControlSystem from '../components/home/QualityControlSystem';
@@ -34,37 +33,6 @@ export default function HomePage({ onOpenQuote, onOpenSearch, onSearchSubmit }) 
 
   const [heroSearchInput, setHeroSearchInput] = useState('');
   const [activeSlide, setActiveSlide] = useState(0);
-  const industryVideoRef = useRef(null);
-
-  // Auto-pause video when scrolled away / auto-resume when in view
-  useEffect(() => {
-    const videoEl = industryVideoRef.current;
-    if (!videoEl) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const playPromise = videoEl.play();
-            if (playPromise !== undefined) {
-              playPromise.catch(() => {});
-            }
-          } else {
-            videoEl.pause();
-          }
-        });
-      },
-      {
-        threshold: 0.2 // Pauses as soon as video scrolls out of view
-      }
-    );
-
-    observer.observe(videoEl);
-
-    return () => {
-      observer.disconnect();
-    };
-  }, []);
 
   const heroSlides = [
     {
@@ -320,15 +288,12 @@ export default function HomePage({ onOpenQuote, onOpenSearch, onSearchSubmit }) 
                 {/* Video Container with Responsive 16:9 Aspect Ratio */}
                 <div className="compo-video-frame-wrap">
                   <video 
-                    ref={industryVideoRef}
                     className="compo-industry-video-player"
                     src="/compo-Video.mp4"
-                    autoPlay
-                    loop
                     muted
                     playsInline
                     controls
-                    preload="auto"
+                    preload="metadata"
                   >
                     Your browser does not support the video tag.
                   </video>
@@ -504,14 +469,6 @@ export default function HomePage({ onOpenQuote, onOpenSearch, onSearchSubmit }) 
           MAIN BUSINESS SERVICES (SLIDE 05 - 6 CORE PILLARS)
          ========================================================================= */}
       <MainBusinessPillars onOpenQuote={onOpenQuote} />
-
-      {/* =========================================================================
-          SERVER PARTS (CPU, MEMORY, SSD, HDD, GPU, NIC)
-         ========================================================================= */}
-      <ServerPartsSection 
-        onOpenQuote={onOpenQuote} 
-        onOpenSearch={onOpenSearch} 
-      />
 
       {/* =========================================================================
           EXCESS & PPV BUSINESS MODELS

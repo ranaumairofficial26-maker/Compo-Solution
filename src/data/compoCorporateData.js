@@ -317,9 +317,9 @@ export const globalOfficesData = [
     region: 'Greater China',
     role: 'Global Corporate Headquarters',
     tag: 'GLOBAL HQ',
-    address: 'Unit B&C, 15/F, Blk A, Marvel Ind. Bldg., 25-31 Kwai Fung Crescent, N.T., Hong Kong',
+    address: 'Unit 2311, 23/F, BEA Tower Millennium City 5, 418 KwunTong Road, Kwun Tong, Kowloon, Hong Kong',
     tel: '+852 2148 7008',
-    email: 'info@compo.com.hk',
+    email: 'hk@compo.com.hk',
     hours: '24/7 Global Desk',
     highlight: 'Central Executive Management, Global Logistics & Master QA Lab',
     badge: 'Headquarters'

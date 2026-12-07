@@ -16,6 +16,9 @@ import {
 
 import Logo from '../common/Logo';
 import AnimatedNumber from '../common/AnimatedNumber';
+import { globalOfficesData } from '../../data/compoCorporateData';
+
+const hongKongOffice = globalOfficesData.find(office => office.id === 'hk');
 
 export default function Footer({ onOpenQuote, onOpenSearch, onNavigate }) {
   const scrollToTop = () => {
@@ -157,7 +160,7 @@ export default function Footer({ onOpenQuote, onOpenSearch, onNavigate }) {
                   </div>
                   <div className="compo-contact-text">
                     <strong className="compo-contact-title">Hong Kong Headquarters</strong>
-                    <span className="compo-contact-desc">Unit B&amp;C, 15/F, Blk A, Marvel Ind. Bldg., 25-31 Kwai Fung Crescent, N.T., Hong Kong</span>
+                    <span className="compo-contact-desc">{hongKongOffice.address}</span>
                   </div>
                 </li>
 
@@ -176,8 +179,8 @@ export default function Footer({ onOpenQuote, onOpenSearch, onNavigate }) {
                     <Mail size={17} />
                   </div>
                   <div className="compo-contact-text">
-                    <a href="mailto:info@compo.com.hk" className="compo-contact-email">
-                      info@compo.com.hk
+                    <a href={`mailto:${hongKongOffice.email}`} className="compo-contact-email">
+                      {hongKongOffice.email}
                     </a>
                     <span className="compo-contact-desc">Global Sourcing &amp; Inquiries</span>
                   </div>
