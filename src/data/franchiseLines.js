@@ -20,7 +20,9 @@ export const franchiseLines = [
   ["Jamicon", "jamicon", "69989c8681631ec8ea9f4f5f_jamicon.webp", "electrolytic capacitors fans"],
   ["Kfuse", "kfuse", "6351697778dd7e873bbdce71__0025_kfuse.webp", "fuses circuit protection"],
   ["Lelon", "lelon", "6351695841c877a486e02507__0024_lelon.webp", "electrolytic capacitors polymer"],
-  ["Longsys", "longsys", "6351694b9961b27877139491__0023_longsys.png", "embedded storage DRAM flash SSD memory"],
+  ["Intelligent Memory", "intelligent-memory", "https://strapi.intelligentmemory.com/uploads/IM_Primary_Logo_GR_RGB_fcfd6394a3.png", "DRAM components, DRAM modules, NAND flash"],
+  ["Isocom", "isocom", "https://isocom.com/wp-content/uploads/2026/02/isocom_logo-1.webp", "Optocouplers, optoswitches, solid-state relays, isolated gate drivers"],
+  ["Longsys & Lexar Enterprise", "longsys", "https://lexarenterprise.com/wp-content/uploads/2024/06/Lexar_Enterprise_Logo-3.svg", "Embedded storage, memory modules, SSDs"],
   ["NIC Components", "nic-components", "6351692ad923a7106dd91096__0021_nic.webp", "capacitors resistors inductors"],
   ["Novosense", "novosense", "65316e0cfda8fbbdceb761aa_novosense%402x.webp", "sensors isolators analog IC"],
   ["Nvidia", "nvidia", "6351690f0d0721473144a6ab__0019_nvidia.webp", "GPU graphics processors AI"],
@@ -42,4 +44,13 @@ export const franchiseLines = [
   ["Walsin Technology Corporation", "walsin-technology-corporation", "65008c3a618010b1f3c9444d_PSA%20logo.webp", "MLCC ceramic capacitors resistors inductors"],
   ["Walter Electronic", "walter-electronic-co-ltd", "64e6183290d4aa0d38e2382b_Walter-02%20trade%20mark.webp", "fuses circuit protection"],
   ["Zowie", "zowie", "63516832bb33596802a819c2__0000_zowie.webp", "diodes rectifiers"],
+];
+
+const passiveLines = new Set('aishi-group asj cctc chinsan cpe holy-stone-enterprise-co-ltd jamicon kfuse lelon nic-components providence-electronics-corp songtian-electronics u-t walsin-technology-corporation walter-electronic-co-ltd'.split(' '));
+const industrialLines = new Set(['3m', 'adam-tech', 'churod-electronics', 'cjtconn', 'tocos']);
+
+export const franchiseGroups = [
+  { title: 'Active', brands: franchiseLines.filter(([, id]) => !passiveLines.has(id) && !industrialLines.has(id)) },
+  { title: 'Passive', brands: franchiseLines.filter(([, id]) => passiveLines.has(id)) },
+  { title: 'Industrial & Electromechanical', brands: franchiseLines.filter(([, id]) => industrialLines.has(id)) },
 ];

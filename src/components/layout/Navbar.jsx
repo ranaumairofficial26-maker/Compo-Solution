@@ -104,11 +104,6 @@ export default function Navbar({ onOpenQuote, onOpenSearch, currentPage = 'home'
       active: currentPage === 'franchise'
     },
     {
-      name: 'Sell Excess',
-      id: 'sell-excess',
-      active: currentPage === 'sell-excess'
-    },
-    {
       name: 'About Us',
       hasDropdown: true,
       items: [
@@ -232,20 +227,12 @@ export default function Navbar({ onOpenQuote, onOpenSearch, currentPage = 'home'
 
           {/* Search Trigger Button */}
           <button
-            className="compo-search-trigger"
+            className="compo-search-trigger compo-header-search"
             onClick={onOpenSearch}
             title="Search Components"
             aria-label="Search"
           >
             <Search size={18} />
-          </button>
-
-          {/* Request a Quote Button */}
-          <button
-            className="compo-btn compo-btn-primary"
-            onClick={onOpenQuote}
-          >
-            Request a Quote
           </button>
 
           {/* Mobile Menu Hamburger */}
@@ -255,6 +242,24 @@ export default function Navbar({ onOpenQuote, onOpenSearch, currentPage = 'home'
             aria-label="Toggle Navigation Menu"
           >
             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+
+          <a
+            className="compo-btn compo-btn-outline"
+            href="#sell-excess"
+            aria-current={currentPage === 'sell-excess' ? 'page' : undefined}
+            onClick={(event) => handleNavClick('sell-excess', event)}
+          >
+            Sell Excess
+          </a>
+          <button
+            className="compo-btn compo-btn-primary"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onOpenQuote();
+            }}
+          >
+            Request a Quote
           </button>
         </div>
 
@@ -301,15 +306,6 @@ export default function Navbar({ onOpenQuote, onOpenSearch, currentPage = 'home'
                 }}
               >
                 Search Part Numbers
-              </button>
-              <button
-                className="compo-btn compo-btn-primary w-full"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenQuote();
-                }}
-              >
-                Request a Quote
               </button>
             </div>
           </div>
